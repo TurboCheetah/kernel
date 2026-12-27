@@ -6,7 +6,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 bk=/root/kernel-tune-backup-$(date +%Y%m%d-%H%M%S)
 mkdir -p "$bk"
 cp -a /etc/portage/package.use/cachyos-kernel /etc/portage/package.env "$bk"/
-[ -d /etc/kernel/config.d ] && cp -a /etc/kernel/config.d "$bk"/ || true
+if [ -d /etc/kernel/config.d ]; then
+    cp -a /etc/kernel/config.d "$bk"/
+fi
 
 install -d -m 755 /etc/kernel/config.d
 install -m 644 "$here"/etc/kernel/config.d/*.config /etc/kernel/config.d/
